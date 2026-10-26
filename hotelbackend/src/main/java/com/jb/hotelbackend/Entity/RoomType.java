@@ -1,4 +1,4 @@
-package com.jb.hotelbackend.entities;
+package com.jb.hotelbackend.Entity;
 
 public enum RoomType {
     SINGLE_ROOM,
