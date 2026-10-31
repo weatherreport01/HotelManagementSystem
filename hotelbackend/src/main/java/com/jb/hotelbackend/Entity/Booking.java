@@ -3,12 +3,13 @@ package com.jb.hotelbackend.Entity;
 import jakarta.persistence.Entity;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 import java.util.UUID;
 
 @Entity
 public class Booking {
     private UUID bookingId;
-    private UUID roomId;
+    private Long roomNumber;
     private LocalDateTime fromDate;
     private LocalDateTime toDate;
     private UUID userId;
@@ -18,12 +19,12 @@ public class Booking {
     private LocalDateTime checkedInAt;
     private LocalDateTime checkedOutAt;
 
-    public Booking(UUID bookingId, UUID roomId, LocalDateTime fromDate, LocalDateTime toDate, UUID userId, String notes, int numberOfPeople, BookingStatus status, LocalDateTime checkedInAt, LocalDateTime checkedOutAt) {
+    public Booking(UUID bookingId, Long roomNumber, LocalDateTime fromDate, UUID userId, LocalDateTime toDate, String notes, int numberOfPeople, BookingStatus status, LocalDateTime checkedInAt, LocalDateTime checkedOutAt) {
         this.bookingId = bookingId;
-        this.roomId = roomId;
+        this.roomNumber = roomNumber;
         this.fromDate = fromDate;
-        this.toDate = toDate;
         this.userId = userId;
+        this.toDate = toDate;
         this.notes = notes;
         this.numberOfPeople = numberOfPeople;
         this.status = status;
@@ -42,12 +43,12 @@ public class Booking {
         this.bookingId = bookingId;
     }
 
-    public UUID getRoomId() {
-        return roomId;
+    public Long getRoomNumber() {
+        return roomNumber;
     }
 
-    public void setRoomId(UUID roomId) {
-        this.roomId = roomId;
+    public void setRoomNumber(Long roomNumber) {
+        this.roomNumber = roomNumber;
     }
 
     public LocalDateTime getFromDate() {
@@ -112,5 +113,33 @@ public class Booking {
 
     public void setCheckedOutAt(LocalDateTime checkedOutAt) {
         this.checkedOutAt = checkedOutAt;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Booking booking = (Booking) o;
+        return numberOfPeople == booking.numberOfPeople && Objects.equals(bookingId, booking.bookingId) && Objects.equals(roomNumber, booking.roomNumber) && Objects.equals(fromDate, booking.fromDate) && Objects.equals(toDate, booking.toDate) && Objects.equals(userId, booking.userId) && Objects.equals(notes, booking.notes) && status == booking.status && Objects.equals(checkedInAt, booking.checkedInAt) && Objects.equals(checkedOutAt, booking.checkedOutAt);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(bookingId, roomNumber, fromDate, toDate, userId, notes, numberOfPeople, status, checkedInAt, checkedOutAt);
+    }
+
+    @Override
+    public String toString() {
+        return "Booking{" +
+                "bookingId=" + bookingId +
+                ", roomNumber=" + roomNumber +
+                ", fromDate=" + fromDate +
+                ", toDate=" + toDate +
+                ", userId=" + userId +
+                ", notes='" + notes + '\'' +
+                ", numberOfPeople=" + numberOfPeople +
+                ", status=" + status +
+                ", checkedInAt=" + checkedInAt +
+                ", checkedOutAt=" + checkedOutAt +
+                '}';
     }
 }
