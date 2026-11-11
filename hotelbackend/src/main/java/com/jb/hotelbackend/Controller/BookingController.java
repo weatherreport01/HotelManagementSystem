@@ -1,0 +1,39 @@
+package com.jb.hotelbackend.Controller;
+
+import com.jb.hotelbackend.Dto.BookingDto;
+import com.jb.hotelbackend.Service.IBookingService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/v1/")
+public class BookingController {
+    private final IBookingService bookingService;
+
+    @Autowired
+    public BookingController(IBookingService bookingService){
+        this.bookingService = bookingService;
+    }
+
+    @GetMapping("booking/{id}")
+    public ResponseEntity<BookingDto> getBookingById(@RequestParam UUID id){
+        BookingDto response = bookingService.getBookingById(id);
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("booking/{id}/update")
+    public ResponseEntity<BookingDto> updateBooking(@RequestBody BookingDto bookingDto, @PathVariable("id") UUID id){
+        BookingDto response = bookingService.updateBooking(bookingDto, id);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @DeleteMapping("booking/{id}/cancel")
+    public ResponseEntity<String> cancelBooking(@PathVariable UUID id){
+        bookingService.cancelBooking(id);
+        return new ResponseEntity<>("Booking Canceled", HttpStatus.OK);
+    }
+}

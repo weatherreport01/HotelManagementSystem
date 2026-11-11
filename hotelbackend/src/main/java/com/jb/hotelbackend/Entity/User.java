@@ -16,6 +16,8 @@ public class User {
     private LocalDateTime accountCreationDate;
     @Enumerated(EnumType.STRING)
     private UserRole role;
+    @Version
+    private long version;
 
     public User(UUID userId, String name, String email, String password, LocalDateTime accountCreationDate, UserRole role) {
         this.userId = userId;

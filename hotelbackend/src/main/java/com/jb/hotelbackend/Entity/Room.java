@@ -13,6 +13,8 @@ public class Room {
     private RoomType roomType;
     @Enumerated(EnumType.STRING)
     private RoomStatus status;
+    @Version
+    private long version;
 
     public Room(long roomNumber, RoomType roomType, RoomStatus status) {
         this.roomNumber = roomNumber;

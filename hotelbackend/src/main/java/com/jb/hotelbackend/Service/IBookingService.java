@@ -7,10 +7,11 @@ import java.util.UUID;
 
 public interface IBookingService {
     BookingDto createBooking(BookingDto bookingDto);
-    BookingDto updateBooking(BookingDto bookingDto);
+    BookingDto updateBooking(BookingDto bookingDto,UUID id);
     void cancelBooking(UUID bookingId);
+    BookingDto getBookingById(UUID id);
     List<BookingDto> getBookingByName(String name);
-    BookingDto getBookingByEmail(String email);
+    List<BookingDto> getBookingByEmail(String email);
 
 
 
