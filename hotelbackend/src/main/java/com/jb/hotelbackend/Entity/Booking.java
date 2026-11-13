@@ -25,11 +25,12 @@ public class Booking {
 
     private String notes;
     private int numberOfPeople;
+    @Enumerated(EnumType.STRING)
     private BookingStatus status;
     private LocalDateTime checkedInAt;
     private LocalDateTime checkedOutAt;
     @Version
-    private long version;
+    private Long version;
 
     public Booking() {
     }
