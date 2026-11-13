@@ -10,6 +10,7 @@ import com.jb.hotelbackend.Repository.RoomRepository;
 import com.jb.hotelbackend.Service.IBookingService;
 import com.jb.hotelbackend.Service.IRoomService;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -30,19 +31,30 @@ public class BookingService implements IBookingService {
     }
 
     @Override
+    @Transactional
     public BookingDto createBooking(BookingDto bookingDto) {
 
         List<RoomDto> availableRooms = roomService.getAvailableRooms(bookingDto.getRoomType(),bookingDto.getFromDate(),bookingDto.getToDate());
 
-        // should have an exception for no available rooms
+        // should have a custom exception for no available rooms
+        if(availableRooms.isEmpty()){
+            throw new EntityNotFoundException("No available rooms");
+        }
+
+        if(bookingDto.getToDate().isBefore(bookingDto.getFromDate())){
+            throw new IllegalArgumentException("Invalid date range");
+        }
 
         Random random = new Random();
         RoomDto pickedRoom = availableRooms.get(random.nextInt(availableRooms.size()));
         Room room = roomService.lockRoomForBooking(pickedRoom.getRoomNumber());
 
 
-        // check a booking hasnt just been created on the same room that overlaps before we locked the room
-        
+        // check a booking hasn't just been created on the same room that overlaps before we locked the room
+        if (bookingRepository.existsByRoomIdAndStatusNotAndFromDateLessThanAndToDateGreaterThan(room.getRoomNumber(),BookingStatus.CANCELLED,
+                bookingDto.getToDate(), bookingDto.getFromDate())){
+            throw new IllegalArgumentException("Booking already exists"); // need to make an exception for this
+        }
 
 
         Booking booking = new Booking();
@@ -61,8 +73,16 @@ public class BookingService implements IBookingService {
     }
 
     @Override
+    @Transactional
     public BookingDto updateBooking(BookingDto bookingDto, UUID id) {
+
+
+
         Booking booking = bookingRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Booking not found"));
+
+        // implement locking to stop overlapping times or rooms
+
+
         booking.setNotes(bookingDto.getNotes());
         booking.setRoom(roomService.getRoomEntityById(bookingDto.getRoomNumber()));
         booking.setFromDate(bookingDto.getFromDate());
