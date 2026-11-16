@@ -12,28 +12,28 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/")
 public class BookingController {
-    private final IBookingService bookingService;
+    private final IBookingService BOOKING_SERVICE;
 
     @Autowired
-    public BookingController(IBookingService bookingService){
-        this.bookingService = bookingService;
+    public BookingController(IBookingService BOOKING_SERVICE){
+        this.BOOKING_SERVICE = BOOKING_SERVICE;
     }
 
     @GetMapping("booking/{id}")
     public ResponseEntity<BookingDto> getBookingById(@RequestParam UUID id){
-        BookingDto response = bookingService.getBookingById(id);
+        BookingDto response = BOOKING_SERVICE.getBookingById(id);
         return ResponseEntity.ok(response);
     }
 
     @PostMapping("booking/{id}/update")
     public ResponseEntity<BookingDto> updateBooking(@RequestBody BookingDto bookingDto, @PathVariable("id") UUID id){
-        BookingDto response = bookingService.updateBooking(bookingDto, id);
+        BookingDto response = BOOKING_SERVICE.updateBooking(bookingDto, id);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @DeleteMapping("booking/{id}/cancel")
     public ResponseEntity<String> cancelBooking(@PathVariable UUID id){
-        bookingService.cancelBooking(id);
+        BOOKING_SERVICE.cancelBooking(id);
         return new ResponseEntity<>("Booking Canceled", HttpStatus.OK);
     }
 }

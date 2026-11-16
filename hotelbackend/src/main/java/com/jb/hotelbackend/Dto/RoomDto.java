@@ -1,6 +1,7 @@
 package com.jb.hotelbackend.Dto;
 
 
+import com.jb.hotelbackend.Entity.RoomStatus;
 import com.jb.hotelbackend.Entity.RoomType;
 
 import java.util.Objects;
@@ -8,10 +9,14 @@ import java.util.Objects;
 public class RoomDto {
     private long roomNumber;
     private RoomType roomType;
+    private RoomStatus roomStatus;
+    private double pricePerNight;
 
-    public RoomDto(long roomNumber, RoomType roomType) {
+    public RoomDto(long roomNumber, RoomType roomType, double price, RoomStatus roomStatus) {
         this.roomNumber = roomNumber;
         this.roomType = roomType;
+        this.pricePerNight = price;
+        this.roomStatus = roomStatus;
     }
 
     public RoomDto() {
@@ -33,16 +38,20 @@ public class RoomDto {
         this.roomType = roomType;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        RoomDto roomDto = (RoomDto) o;
-        return roomNumber == roomDto.roomNumber && roomType == roomDto.roomType;
+    public double getPricePerNight() {
+        return pricePerNight;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(roomNumber, roomType);
+    public void setPricePerNight(double pricePerNight) {
+        this.pricePerNight = pricePerNight;
+    }
+
+    public RoomStatus getRoomStatus() {
+        return roomStatus;
+    }
+
+    public void setRoomStatus(RoomStatus roomStatus) {
+        this.roomStatus = roomStatus;
     }
 
     @Override
@@ -50,6 +59,7 @@ public class RoomDto {
         return "RoomDto{" +
                 "roomNumber=" + roomNumber +
                 ", roomType=" + roomType +
+                ", pricePerNight=" + pricePerNight +
                 '}';
     }
 }

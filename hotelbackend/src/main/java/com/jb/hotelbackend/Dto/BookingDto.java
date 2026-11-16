@@ -16,11 +16,12 @@ public class BookingDto {
     private LocalDateTime checkedInAt;
     private LocalDateTime checkedOutAt;
     private RoomType roomType;
+    private double totalToPay;
 
     public BookingDto() {
     }
 
-    public BookingDto(UUID bookingId, Long roomNumber, LocalDateTime fromDate, LocalDateTime toDate, String notes, RoomType roomType, int numberOfPeople, LocalDateTime checkedInAt, LocalDateTime checkedOutAt) {
+    public BookingDto(UUID bookingId, Long roomNumber, LocalDateTime fromDate, LocalDateTime toDate, String notes, RoomType roomType, int numberOfPeople, LocalDateTime checkedInAt, LocalDateTime checkedOutAt, double total) {
         this.bookingId = bookingId;
         this.roomNumber = roomNumber;
         this.roomType = roomType;
@@ -30,6 +31,7 @@ public class BookingDto {
         this.numberOfPeople = numberOfPeople;
         this.checkedInAt = checkedInAt;
         this.checkedOutAt = checkedOutAt;
+        this.totalToPay = total;
     }
 
     public UUID getBookingId() {
@@ -102,5 +104,13 @@ public class BookingDto {
 
     public void setRoomType(RoomType roomType) {
         this.roomType = roomType;
+    }
+
+    public double getTotalToPay() {
+        return totalToPay;
+    }
+
+    public void setTotalToPay(double totalToPay) {
+        this.totalToPay = totalToPay;
     }
 }

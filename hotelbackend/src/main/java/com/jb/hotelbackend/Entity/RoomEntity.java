@@ -2,10 +2,9 @@ package com.jb.hotelbackend.Entity;
 
 import jakarta.persistence.*;
 import java.util.Objects;
-import java.util.UUID;
 
 @Entity
-public class Room {
+public class RoomEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long roomNumber; // the hotel will have around 100 rooms
@@ -13,15 +12,18 @@ public class Room {
     private RoomType roomType;
     @Enumerated(EnumType.STRING)
     private RoomStatus status;
+    private double pricePerNight;
     @Version
     private Long version;
 
-    public Room(RoomType roomType, RoomStatus status) {
+
+    public RoomEntity(RoomType roomType, RoomStatus status, double roomPrice) {
         this.roomType = roomType;
         this.status = status;
+        this.pricePerNight = roomPrice;
     }
 
-    public Room() {
+    public RoomEntity() {
     }
 
     public long getRoomNumber() {
@@ -48,24 +50,21 @@ public class Room {
         this.status = status;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Room room = (Room) o;
-        return roomNumber == room.roomNumber && roomType == room.roomType && status == room.status;
+    public double getPricePerNight() {
+        return pricePerNight;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(roomNumber, roomType, status);
+    public void setPricePerNight(double pricePerNight) {
+        this.pricePerNight = pricePerNight;
     }
 
     @Override
     public String toString() {
-        return "Room{" +
+        return "RoomEntity{" +
                 "roomNumber=" + roomNumber +
                 ", roomType=" + roomType +
                 ", status=" + status +
+                ", pricePerNight=" + pricePerNight +
                 '}';
     }
 }

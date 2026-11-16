@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-public class User {
+public class UserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID userId;
@@ -19,7 +19,7 @@ public class User {
     @Version
     private Long version;
 
-    public User(UUID userId, String name, String email, String password, LocalDateTime accountCreationDate, UserRole role) {
+    public UserEntity(UUID userId, String name, String email, String password, LocalDateTime accountCreationDate, UserRole role) {
         this.userId = userId;
         this.name = name;
         this.email = email;
@@ -28,7 +28,7 @@ public class User {
         this.role = role;
     }
 
-    public User() {
+    public UserEntity() {
     }
 
     public UUID getUserId() {

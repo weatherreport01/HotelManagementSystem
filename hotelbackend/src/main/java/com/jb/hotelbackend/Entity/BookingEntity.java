@@ -7,21 +7,21 @@ import java.util.Objects;
 import java.util.UUID;
 
 @Entity
-public class Booking {
+public class BookingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID bookingId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "roomNumber")
-    private Room room;
+    private RoomEntity room;
 
     private LocalDateTime fromDate;
     private LocalDateTime toDate;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "userId")
-    private User user;
+    private UserEntity user;
 
     private String notes;
     private int numberOfPeople;
@@ -29,13 +29,14 @@ public class Booking {
     private BookingStatus status;
     private LocalDateTime checkedInAt;
     private LocalDateTime checkedOutAt;
+    private double totalToPay;
     @Version
     private Long version;
 
-    public Booking() {
+    public BookingEntity() {
     }
 
-    public Booking(UUID bookingId, Room room, LocalDateTime fromDate, LocalDateTime toDate, User user, String notes, int numberOfPeople, BookingStatus status, LocalDateTime checkedInAt, LocalDateTime checkedOutAt) {
+    public BookingEntity(UUID bookingId, RoomEntity room, LocalDateTime fromDate, LocalDateTime toDate, UserEntity user, String notes, int numberOfPeople, BookingStatus status, LocalDateTime checkedInAt, LocalDateTime checkedOutAt, double totalToPay) {
         this.bookingId = bookingId;
         this.room = room;
         this.fromDate = fromDate;
@@ -46,17 +47,18 @@ public class Booking {
         this.status = status;
         this.checkedInAt = checkedInAt;
         this.checkedOutAt = checkedOutAt;
+        this.totalToPay = totalToPay;
     }
 
     public UUID getBookingId() {
         return bookingId;
     }
 
-    public Room getRoom() {
+    public RoomEntity getRoom() {
         return room;
     }
 
-    public void setRoom(Room room) {
+    public void setRoom(RoomEntity room) {
         this.room = room;
     }
 
@@ -76,11 +78,11 @@ public class Booking {
         this.toDate = toDate;
     }
 
-    public User getUser() {
+    public UserEntity getUser() {
         return user;
     }
 
-    public void setUser(User user) {
+    public void setUser(UserEntity user) {
         this.user = user;
     }
 
@@ -124,10 +126,18 @@ public class Booking {
         this.checkedOutAt = checkedOutAt;
     }
 
+    public double getTotalToPay() {
+        return totalToPay;
+    }
+
+    public void setTotalToPay(double totalToPay) {
+        this.totalToPay = totalToPay;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Booking booking = (Booking) o;
+        BookingEntity booking = (BookingEntity) o;
         return numberOfPeople == booking.numberOfPeople && Objects.equals(bookingId, booking.bookingId) && Objects.equals(room, booking.room) && Objects.equals(fromDate, booking.fromDate) && Objects.equals(toDate, booking.toDate) && Objects.equals(user, booking.user) && Objects.equals(notes, booking.notes) && status == booking.status && Objects.equals(checkedInAt, booking.checkedInAt) && Objects.equals(checkedOutAt, booking.checkedOutAt);
     }
 

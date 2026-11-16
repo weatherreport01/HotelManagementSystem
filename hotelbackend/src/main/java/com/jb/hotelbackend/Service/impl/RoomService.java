@@ -1,7 +1,8 @@
 package com.jb.hotelbackend.Service.impl;
 
 import com.jb.hotelbackend.Dto.RoomDto;
-import com.jb.hotelbackend.Entity.Room;
+import com.jb.hotelbackend.Entity.BookingStatus;
+import com.jb.hotelbackend.Entity.RoomEntity;
 import com.jb.hotelbackend.Entity.RoomStatus;
 import com.jb.hotelbackend.Entity.RoomType;
 import com.jb.hotelbackend.Repository.RoomRepository;
@@ -17,42 +18,42 @@ import java.util.stream.Collectors;
 @Service
 public class RoomService implements IRoomService {
 
-    private RoomRepository roomRepository;
+    private final RoomRepository ROOM_REPOSITORY;
 
     @Autowired
-    public RoomService(RoomRepository roomRepository) {
-        this.roomRepository = roomRepository;
+    public RoomService(RoomRepository ROOM_REPOSITORY) {
+        this.ROOM_REPOSITORY = ROOM_REPOSITORY;
     }
 
     @Override
     public RoomDto createRoom(RoomDto roomDto) {
-        Room room = new Room();
+        RoomEntity room = new RoomEntity();
         room.setRoomType(roomDto.getRoomType());
         room.setStatus(RoomStatus.CLEAN); // change this later
-        roomRepository.save(room);
+        ROOM_REPOSITORY.save(room);
 
         return mapToDto(room);
     }
 
     @Override
     public RoomDto getRoomById(long id) {
-        Room room = roomRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Room not found"));
+        RoomEntity room = ROOM_REPOSITORY.findById(id).orElseThrow(()->new EntityNotFoundException("Room not found"));
         return mapToDto(room);
     }
 
     @Override
     public RoomDto updateRoom(RoomDto roomDto, long id) {
-        Room room = roomRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Room not found"));
+        RoomEntity room = ROOM_REPOSITORY.findById(id).orElseThrow(()->new EntityNotFoundException("Room not found"));
         room.setRoomType(roomDto.getRoomType());
         // should also allow to change room status
-        Room updatedRoom = roomRepository.save(room);
+        RoomEntity updatedRoom = ROOM_REPOSITORY.save(room);
         return mapToDto(updatedRoom);
     }
 
     @Override
     public void deleteRoom(long id) {
-        Room room = roomRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Room not found"));
-        roomRepository.delete(room);
+        RoomEntity room = ROOM_REPOSITORY.findById(id).orElseThrow(()->new EntityNotFoundException("Room not found"));
+        ROOM_REPOSITORY.delete(room);
     }
 
     // need to implement pagination
@@ -63,40 +64,40 @@ public class RoomService implements IRoomService {
 
     // should ONLY be accessed by the booking service. Do not create an endpoint to this service
     @Override
-    public Room lockRoomForBooking(long id) {
-        Room room = roomRepository.findByIdForBooking(id);
+    public RoomEntity lockRoomForBooking(long id) {
+        RoomEntity room = ROOM_REPOSITORY.findByIdForBooking(id);
         if (room == null){
             throw new EntityNotFoundException("Room not found");
         }
         else{
-            roomRepository.flush();
+            ROOM_REPOSITORY.flush();
             return room;
         }
     }
 
     @Override
     public List<RoomDto> getAvailableRooms(RoomType type, LocalDateTime fromDate, LocalDateTime toDate) {
-        List<Room> roomList = roomRepository.findAvailableRooms(type, fromDate, toDate);
+        List<RoomEntity> roomList = ROOM_REPOSITORY.findAvailableRooms(type, fromDate, toDate, BookingStatus.CANCELLED);
         List<RoomDto> roomDtoList = roomList.stream().map((room)-> mapToDto(room)).collect(Collectors.toList());
         return roomDtoList;
     }
 
     @Override
-    public Room getRoomEntityById(long id) {
-        return roomRepository.findById(id).orElseThrow(()-> new EntityNotFoundException("Room not found"));
+    public RoomEntity getRoomEntityById(long id) {
+        return ROOM_REPOSITORY.findById(id).orElseThrow(()-> new EntityNotFoundException("Room not found"));
     }
 
 
     // Mappers
-    private Room mapToEntity(RoomDto roomDto){
-        Room room = new Room();
+    private RoomEntity mapToEntity(RoomDto roomDto){
+        RoomEntity room = new RoomEntity();
         room.setRoomNumber(roomDto.getRoomNumber());
         room.setRoomType(roomDto.getRoomType());
         room.setStatus(RoomStatus.CLEAN); // should change this - temp value
         return room;
     }
 
-    private RoomDto mapToDto(Room room){
+    private RoomDto mapToDto(RoomEntity room){
         RoomDto roomDto = new RoomDto();
         roomDto.setRoomNumber(room.getRoomNumber());
         roomDto.setRoomType(room.getRoomType());

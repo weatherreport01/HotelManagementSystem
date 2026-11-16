@@ -10,8 +10,8 @@ public interface IBookingService {
     BookingDto updateBooking(BookingDto bookingDto,UUID id);
     void cancelBooking(UUID bookingId);
     BookingDto getBookingById(UUID id);
-    List<BookingDto> getBookingsByName(String name);
     List<BookingDto> getBookingsByEmail(String email);
+
 
 
 

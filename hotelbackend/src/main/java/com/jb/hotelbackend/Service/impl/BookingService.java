@@ -2,11 +2,10 @@ package com.jb.hotelbackend.Service.impl;
 
 import com.jb.hotelbackend.Dto.BookingDto;
 import com.jb.hotelbackend.Dto.RoomDto;
-import com.jb.hotelbackend.Entity.Booking;
+import com.jb.hotelbackend.Entity.BookingEntity;
 import com.jb.hotelbackend.Entity.BookingStatus;
-import com.jb.hotelbackend.Entity.Room;
+import com.jb.hotelbackend.Entity.RoomEntity;
 import com.jb.hotelbackend.Repository.BookingRepository;
-import com.jb.hotelbackend.Repository.RoomRepository;
 import com.jb.hotelbackend.Service.IBookingService;
 import com.jb.hotelbackend.Service.IRoomService;
 import jakarta.persistence.EntityNotFoundException;
@@ -22,19 +21,19 @@ import java.util.stream.Collectors;
 @Service
 public class BookingService implements IBookingService {
 
-    private BookingRepository bookingRepository;
-    private IRoomService roomService; // shouldn't use another service's repository instead use a service
+    private final BookingRepository BOOKING_REPOSITORY;
+    private final IRoomService ROOM_SERVICE; // shouldn't use another service's repository instead use a service
     @Autowired
-    public BookingService(BookingRepository bookingRepository,IRoomService roomService) {
-        this.bookingRepository = bookingRepository;
-        this.roomService = roomService;
+    public BookingService(BookingRepository BOOKING_REPOSITORY, IRoomService ROOM_SERVICE) {
+        this.BOOKING_REPOSITORY = BOOKING_REPOSITORY;
+        this.ROOM_SERVICE = ROOM_SERVICE;
     }
 
     @Override
     @Transactional
     public BookingDto createBooking(BookingDto bookingDto) {
 
-        List<RoomDto> availableRooms = roomService.getAvailableRooms(bookingDto.getRoomType(),bookingDto.getFromDate(),bookingDto.getToDate());
+        List<RoomDto> availableRooms = ROOM_SERVICE.getAvailableRooms(bookingDto.getRoomType(),bookingDto.getFromDate(),bookingDto.getToDate());
 
         // should have a custom exception for no available rooms
         if(availableRooms.isEmpty()){
@@ -47,17 +46,17 @@ public class BookingService implements IBookingService {
 
         Random random = new Random();
         RoomDto pickedRoom = availableRooms.get(random.nextInt(availableRooms.size()));
-        Room room = roomService.lockRoomForBooking(pickedRoom.getRoomNumber());
+        RoomEntity room = ROOM_SERVICE.lockRoomForBooking(pickedRoom.getRoomNumber());
 
 
         // check a booking hasn't just been created on the same room that overlaps before we locked the room
-        if (bookingRepository.existsByRoomIdAndStatusNotAndFromDateLessThanAndToDateGreaterThan(room.getRoomNumber(),BookingStatus.CANCELLED,
+        if (BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndFromDateLessThanAndToDateGreaterThan(room.getRoomNumber(),BookingStatus.CANCELLED,
                 bookingDto.getToDate(), bookingDto.getFromDate())){
             throw new IllegalArgumentException("Booking already exists"); // need to make an exception for this
         }
 
 
-        Booking booking = new Booking();
+        BookingEntity booking = new BookingEntity();
         booking.setStatus(BookingStatus.CONFIRMED);
         booking.setFromDate(bookingDto.getFromDate());
         booking.setToDate(bookingDto.getToDate());
@@ -67,8 +66,9 @@ public class BookingService implements IBookingService {
         booking.setUser(null); // need to setup users
         booking.setCheckedInAt(null);
         booking.setCheckedOutAt(null);
+        booking.setTotalToPay(calculateTotal(bookingDto)); // helper logic needs to be implemented
 
-        bookingRepository.saveAndFlush(booking);
+        BOOKING_REPOSITORY.saveAndFlush(booking);
         return mapToDto(booking);
     }
 
@@ -78,42 +78,34 @@ public class BookingService implements IBookingService {
 
 
 
-        Booking booking = bookingRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Booking not found"));
+        BookingEntity booking = BOOKING_REPOSITORY.findById(id).orElseThrow(()->new EntityNotFoundException("Booking not found"));
 
         // implement locking to stop overlapping times or rooms
 
 
         booking.setNotes(bookingDto.getNotes());
-        booking.setRoom(roomService.getRoomEntityById(bookingDto.getRoomNumber()));
+        booking.setRoom(ROOM_SERVICE.getRoomEntityById(bookingDto.getRoomNumber()));
         booking.setFromDate(bookingDto.getFromDate());
         booking.setToDate(bookingDto.getToDate());
         booking.setCheckedInAt(bookingDto.getCheckedInAt());
         booking.setCheckedOutAt(bookingDto.getCheckedOutAt());
         booking.setNumberOfPeople(bookingDto.getNumberOfPeople());
 
-        Booking updatedBooking = bookingRepository.save(booking);
+        BookingEntity updatedBooking = BOOKING_REPOSITORY.save(booking);
         return mapToDto(updatedBooking);
     }
 
     @Override
     public void cancelBooking(UUID bookingId) {
-        Booking booking = bookingRepository.findById(bookingId).orElseThrow(()->new EntityNotFoundException("Booking not found"));
+        BookingEntity booking = BOOKING_REPOSITORY.findById(bookingId).orElseThrow(()->new EntityNotFoundException("Booking not found"));
         booking.setStatus(BookingStatus.CANCELLED);
-        bookingRepository.save(booking);
+        BOOKING_REPOSITORY.save(booking);
     }
 
     @Override
     public BookingDto getBookingById(UUID id) {
-       Booking booking = bookingRepository.findById(id).orElseThrow(()-> new EntityNotFoundException("Booking not found"));
+       BookingEntity booking = BOOKING_REPOSITORY.findById(id).orElseThrow(()-> new EntityNotFoundException("Booking not found"));
        return mapToDto(booking);
-    }
-
-    // need to implement query
-    @Override
-    public List<BookingDto> getBookingsByName(String name) {
-        List<Booking> bookingList = null;
-
-        return bookingList.stream().map(booking -> mapToDto(booking)).collect(Collectors.toList());
     }
 
     @Override
@@ -121,7 +113,7 @@ public class BookingService implements IBookingService {
         return null;
     }
 
-    private BookingDto mapToDto(Booking booking){
+    private BookingDto mapToDto(BookingEntity booking){
         BookingDto bookingDto = new BookingDto();
         bookingDto.setBookingId(booking.getBookingId());
         bookingDto.setNotes(booking.getNotes());
@@ -132,5 +124,8 @@ public class BookingService implements IBookingService {
         return bookingDto;
     }
 
+    private double calculateTotal(BookingDto bookingDto){
+        return 0.00;
+    }
 
 }
