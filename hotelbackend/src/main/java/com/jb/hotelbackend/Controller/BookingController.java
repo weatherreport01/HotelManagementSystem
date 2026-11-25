@@ -1,6 +1,7 @@
 package com.jb.hotelbackend.Controller;
 
 import com.jb.hotelbackend.Dto.BookingDto;
+import com.jb.hotelbackend.Dto.UpdateBookingRequest;
 import com.jb.hotelbackend.Service.IBookingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,7 +27,7 @@ public class BookingController {
     }
 
     @PostMapping("booking/{id}/update")
-    public ResponseEntity<BookingDto> updateBooking(@RequestBody BookingDto bookingDto, @PathVariable("id") UUID id){
+    public ResponseEntity<BookingDto> updateBooking(@RequestBody UpdateBookingRequest bookingDto, @PathVariable("id") UUID id){
         BookingDto response = BOOKING_SERVICE.updateBooking(bookingDto, id);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }

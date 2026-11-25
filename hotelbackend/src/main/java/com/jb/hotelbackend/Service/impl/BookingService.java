@@ -1,7 +1,9 @@
 package com.jb.hotelbackend.Service.impl;
 
 import com.jb.hotelbackend.Dto.BookingDto;
+import com.jb.hotelbackend.Dto.CreateBookingRequest;
 import com.jb.hotelbackend.Dto.RoomDto;
+import com.jb.hotelbackend.Dto.UpdateBookingRequest;
 import com.jb.hotelbackend.Entity.BookingEntity;
 import com.jb.hotelbackend.Entity.BookingStatus;
 import com.jb.hotelbackend.Entity.RoomEntity;
@@ -31,7 +33,7 @@ public class BookingService implements IBookingService {
 
     @Override
     @Transactional
-    public BookingDto createBooking(BookingDto bookingDto) {
+    public BookingDto createBooking(CreateBookingRequest bookingDto) {
 
         List<RoomDto> availableRooms = ROOM_SERVICE.getAvailableRooms(bookingDto.getRoomType(),bookingDto.getFromDate(),bookingDto.getToDate());
 
@@ -76,7 +78,7 @@ public class BookingService implements IBookingService {
 
     @Override
     @Transactional
-    public BookingDto updateBooking(BookingDto bookingDto, UUID id) {
+    public BookingDto updateBooking(UpdateBookingRequest bookingDto, UUID id) {
 
 
 
@@ -136,7 +138,7 @@ public class BookingService implements IBookingService {
         return bookingDto;
     }
 
-    private double calculateTotal(BookingDto bookingDto){
+    private double calculateTotal(CreateBookingRequest bookingDto){
         long days = ChronoUnit.DAYS.between(bookingDto.getFromDate(),bookingDto.getToDate()) +1;
         return bookingDto.getRoomType().getPricePerDay() * days;
     }
