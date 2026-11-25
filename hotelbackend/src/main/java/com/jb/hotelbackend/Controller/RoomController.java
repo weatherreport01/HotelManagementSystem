@@ -1,6 +1,8 @@
 package com.jb.hotelbackend.Controller;
 
+import com.jb.hotelbackend.Dto.CreateRoomRequest;
 import com.jb.hotelbackend.Dto.RoomDto;
+import com.jb.hotelbackend.Dto.UpdateRoomRequest;
 import com.jb.hotelbackend.Service.IRoomService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -23,12 +25,12 @@ public class RoomController {
     }
 
     @PostMapping("room/create")
-    public ResponseEntity<RoomDto> createRoom(@RequestBody RoomDto roomDto){
+    public ResponseEntity<RoomDto> createRoom(@RequestBody CreateRoomRequest roomDto){
         return new ResponseEntity<>(ROOM_SERVICE.createRoom(roomDto), HttpStatus.CREATED);
     }
 
     @PutMapping("room/{id}/update")
-    public ResponseEntity<RoomDto> updateRoom(@RequestBody RoomDto roomDto, @PathVariable("id") long id){
+    public ResponseEntity<RoomDto> updateRoom(@RequestBody UpdateRoomRequest roomDto, @PathVariable("id") long id){
         RoomDto response = ROOM_SERVICE.updateRoom(roomDto,id);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }

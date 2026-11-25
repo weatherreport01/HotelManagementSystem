@@ -1,6 +1,8 @@
 package com.jb.hotelbackend.Service.impl;
 
+import com.jb.hotelbackend.Dto.CreateRoomRequest;
 import com.jb.hotelbackend.Dto.RoomDto;
+import com.jb.hotelbackend.Dto.UpdateRoomRequest;
 import com.jb.hotelbackend.Entity.BookingStatus;
 import com.jb.hotelbackend.Entity.RoomEntity;
 import com.jb.hotelbackend.Entity.RoomStatus;
@@ -27,7 +29,7 @@ public class RoomService implements IRoomService {
     }
 
     @Override
-    public RoomDto createRoom(RoomDto roomDto) {
+    public RoomDto createRoom(CreateRoomRequest roomDto) {
         RoomEntity room = new RoomEntity();
         room.setRoomType(roomDto.getRoomType());
         room.setStatus(RoomStatus.CLEAN); // change this later
@@ -43,7 +45,7 @@ public class RoomService implements IRoomService {
     }
 
     @Override
-    public RoomDto updateRoom(RoomDto roomDto, long id) {
+    public RoomDto updateRoom(UpdateRoomRequest roomDto, long id) {
         RoomEntity room = ROOM_REPOSITORY.findById(id).orElseThrow(()->new EntityNotFoundException("Room not found"));
         room.setRoomType(roomDto.getRoomType());
         // should also allow to change room status
