@@ -1,6 +1,7 @@
 package com.jb.hotelbackend.Controller;
 
 import com.jb.hotelbackend.Dto.BookingDto;
+import com.jb.hotelbackend.Dto.CreateBookingRequest;
 import com.jb.hotelbackend.Dto.UpdateBookingRequest;
 import com.jb.hotelbackend.Service.IBookingService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,12 @@ public class BookingController {
     public ResponseEntity<BookingDto> getBookingById(@RequestParam UUID id){
         BookingDto response = BOOKING_SERVICE.getBookingById(id);
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("booking/create")
+    public ResponseEntity<BookingDto> createBooking(@RequestBody CreateBookingRequest bookingRequest){
+        BookingDto response = BOOKING_SERVICE.createBooking(bookingRequest);
+        return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
 
     @PostMapping("booking/{id}/update")
