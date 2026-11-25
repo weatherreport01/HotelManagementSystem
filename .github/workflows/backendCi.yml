@@ -1,0 +1,56 @@
+# This workflow will build a Java project with Maven, and cache/restore any dependencies to improve the workflow execution time
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-maven
+
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+name: Java CI with Maven
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'hotelbackend/**'
+    
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'hotelbackend/**'
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_DB: hotel
+          POSTGRES_USER: user
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up JDK 25
+      uses: actions/setup-java@v5
+      with:
+        java-version: '25'
+        distribution: 'temurin'
+        cache: maven
+        cache-dependency-path: hotelbackend/pom.xml
+    - name: Build with Maven
+      env:
+        JDBC_DATABASE_URL: jdbc:postgresql://localhost:5432/hotel
+        JDBC_DATABASE_USERNAME: user
+        JDBC_DATABASE_PASSWORD: test
+      run: mvn -B package --file hotelbackend/pom.xml
