@@ -1,4 +1,4 @@
-package com.jb.hotelbackend.exceptions;
+package com.jb.hotelbackend.Exceptions;
 
 import java.util.Date;
 

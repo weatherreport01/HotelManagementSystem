@@ -1,4 +1,4 @@
-package com.jb.hotelbackend.exceptions;
+package com.jb.hotelbackend.Exceptions;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -25,9 +25,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException ex){
         ErrorResponse errorResponse = new ErrorResponse();
         errorResponse.setMessage(ex.getMessage());
-        errorResponse.setStatus(HttpStatus.BAD_REQUEST.value());
+        errorResponse.setStatus(HttpStatus.CONFLICT.value());
         errorResponse.setTimestamp(new Date());
 
-        return new ResponseEntity<ErrorResponse>(errorResponse,HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<ErrorResponse>(errorResponse,HttpStatus.CONFLICT);
     }
 }

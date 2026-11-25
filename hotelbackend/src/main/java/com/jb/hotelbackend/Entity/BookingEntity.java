@@ -2,7 +2,8 @@ package com.jb.hotelbackend.Entity;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -16,8 +17,8 @@ public class BookingEntity {
     @JoinColumn(name = "roomNumber")
     private RoomEntity room;
 
-    private LocalDateTime fromDate;
-    private LocalDateTime toDate;
+    private LocalDate fromDate;
+    private LocalDate toDate;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "userId")
@@ -27,8 +28,8 @@ public class BookingEntity {
     private int numberOfPeople;
     @Enumerated(EnumType.STRING)
     private BookingStatus status;
-    private LocalDateTime checkedInAt;
-    private LocalDateTime checkedOutAt;
+    private LocalTime checkInFrom;
+    private LocalTime checkOutBy;
     private double totalToPay;
     @Version
     private Long version;
@@ -36,7 +37,7 @@ public class BookingEntity {
     public BookingEntity() {
     }
 
-    public BookingEntity(UUID bookingId, RoomEntity room, LocalDateTime fromDate, LocalDateTime toDate, UserEntity user, String notes, int numberOfPeople, BookingStatus status, LocalDateTime checkedInAt, LocalDateTime checkedOutAt, double totalToPay) {
+    public BookingEntity(UUID bookingId, RoomEntity room, LocalDate fromDate, LocalDate toDate, UserEntity user, String notes, int numberOfPeople, BookingStatus status, LocalTime checkInFrom, LocalTime checkOutBy, double totalToPay) {
         this.bookingId = bookingId;
         this.room = room;
         this.fromDate = fromDate;
@@ -45,8 +46,8 @@ public class BookingEntity {
         this.notes = notes;
         this.numberOfPeople = numberOfPeople;
         this.status = status;
-        this.checkedInAt = checkedInAt;
-        this.checkedOutAt = checkedOutAt;
+        this.checkInFrom = checkInFrom;
+        this.checkOutBy = checkOutBy;
         this.totalToPay = totalToPay;
     }
 
@@ -62,19 +63,19 @@ public class BookingEntity {
         this.room = room;
     }
 
-    public LocalDateTime getFromDate() {
+    public LocalDate getFromDate() {
         return fromDate;
     }
 
-    public void setFromDate(LocalDateTime fromDate) {
+    public void setFromDate(LocalDate fromDate) {
         this.fromDate = fromDate;
     }
 
-    public LocalDateTime getToDate() {
+    public LocalDate getToDate() {
         return toDate;
     }
 
-    public void setToDate(LocalDateTime toDate) {
+    public void setToDate(LocalDate toDate) {
         this.toDate = toDate;
     }
 
@@ -110,20 +111,20 @@ public class BookingEntity {
         this.status = status;
     }
 
-    public LocalDateTime getCheckedInAt() {
-        return checkedInAt;
+    public LocalTime getCheckInFrom() {
+        return checkInFrom;
     }
 
-    public void setCheckedInAt(LocalDateTime checkedInAt) {
-        this.checkedInAt = checkedInAt;
+    public void setCheckInFrom(LocalTime checkInFrom) {
+        this.checkInFrom = checkInFrom;
     }
 
-    public LocalDateTime getCheckedOutAt() {
-        return checkedOutAt;
+    public LocalTime getCheckOutBy() {
+        return checkOutBy;
     }
 
-    public void setCheckedOutAt(LocalDateTime checkedOutAt) {
-        this.checkedOutAt = checkedOutAt;
+    public void setCheckOutBy(LocalTime checkOutBy) {
+        this.checkOutBy = checkOutBy;
     }
 
     public double getTotalToPay() {
@@ -138,12 +139,12 @@ public class BookingEntity {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         BookingEntity booking = (BookingEntity) o;
-        return numberOfPeople == booking.numberOfPeople && Objects.equals(bookingId, booking.bookingId) && Objects.equals(room, booking.room) && Objects.equals(fromDate, booking.fromDate) && Objects.equals(toDate, booking.toDate) && Objects.equals(user, booking.user) && Objects.equals(notes, booking.notes) && status == booking.status && Objects.equals(checkedInAt, booking.checkedInAt) && Objects.equals(checkedOutAt, booking.checkedOutAt);
+        return numberOfPeople == booking.numberOfPeople && Objects.equals(bookingId, booking.bookingId) && Objects.equals(room, booking.room) && Objects.equals(fromDate, booking.fromDate) && Objects.equals(toDate, booking.toDate) && Objects.equals(user, booking.user) && Objects.equals(notes, booking.notes) && status == booking.status && Objects.equals(checkInFrom, booking.checkInFrom) && Objects.equals(checkOutBy, booking.checkOutBy);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(bookingId, room, fromDate, toDate, user, notes, numberOfPeople, status, checkedInAt, checkedOutAt);
+        return Objects.hash(bookingId, room, fromDate, toDate, user, notes, numberOfPeople, status, checkInFrom, checkOutBy);
     }
 
     @Override
@@ -157,8 +158,8 @@ public class BookingEntity {
                 ", notes='" + notes + '\'' +
                 ", numberOfPeople=" + numberOfPeople +
                 ", status=" + status +
-                ", checkedInAt=" + checkedInAt +
-                ", checkedOutAt=" + checkedOutAt +
+                ", checkInFrom=" + checkInFrom +
+                ", checkOutBy=" + checkOutBy +
                 '}';
     }
 }

@@ -13,6 +13,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
@@ -65,8 +66,8 @@ public class BookingService implements IBookingService {
         booking.setRoom(room);
         booking.setNumberOfPeople(bookingDto.getNumberOfPeople());
         booking.setUser(null); // need to setup users
-        booking.setCheckedInAt(null);
-        booking.setCheckedOutAt(null);
+        booking.setCheckInFrom(null);
+        booking.setCheckOutBy(null);
         booking.setTotalToPay(calculateTotal(bookingDto)); // helper logic needs to be implemented
 
         BOOKING_REPOSITORY.saveAndFlush(booking);
@@ -98,8 +99,8 @@ public class BookingService implements IBookingService {
         booking.setRoom(targetRoom);
         booking.setFromDate(bookingDto.getFromDate());
         booking.setToDate(bookingDto.getToDate());
-        booking.setCheckedInAt(bookingDto.getCheckedInAt());
-        booking.setCheckedOutAt(bookingDto.getCheckedOutAt());
+        booking.setCheckInFrom(bookingDto.getCheckInFrom());
+        booking.setCheckOutBy(bookingDto.getCheckOutBy());
         booking.setNumberOfPeople(bookingDto.getNumberOfPeople());
 
         BookingEntity updatedBooking = BOOKING_REPOSITORY.save(booking);
@@ -136,7 +137,8 @@ public class BookingService implements IBookingService {
     }
 
     private double calculateTotal(BookingDto bookingDto){
-        return 0.00;
+        long days = ChronoUnit.DAYS.between(bookingDto.getFromDate(),bookingDto.getToDate()) +1;
+        return bookingDto.getRoomType().getPricePerDay() * days;
     }
 
 }

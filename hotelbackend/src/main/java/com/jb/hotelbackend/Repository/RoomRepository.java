@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface RoomRepository extends JpaRepository<RoomEntity, Long> {
@@ -19,8 +19,8 @@ public interface RoomRepository extends JpaRepository<RoomEntity, Long> {
             "AND NOT EXISTS (SELECT b FROM BookingEntity b WHERE b.room = r AND b.fromDate < :toDate AND b.toDate > :fromDate " +
                         "AND b.status != :status)")
     List<RoomEntity> findAvailableRooms(@Param("type") RoomType type,
-                                        @Param("fromDate") LocalDateTime fromDate,
-                                        @Param("toDate") LocalDateTime toDate,
+                                        @Param("fromDate") LocalDate fromDate,
+                                        @Param("toDate") LocalDate toDate,
                                         @Param("status")BookingStatus cancelledStatus);
 
     @Lock(LockModeType.OPTIMISTIC_FORCE_INCREMENT)

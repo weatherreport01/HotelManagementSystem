@@ -11,6 +11,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -76,7 +77,7 @@ public class RoomService implements IRoomService {
     }
 
     @Override
-    public List<RoomDto> getAvailableRooms(RoomType type, LocalDateTime fromDate, LocalDateTime toDate) {
+    public List<RoomDto> getAvailableRooms(RoomType type, LocalDate fromDate, LocalDate toDate) {
         List<RoomEntity> roomList = ROOM_REPOSITORY.findAvailableRooms(type, fromDate, toDate, BookingStatus.CANCELLED);
         List<RoomDto> roomDtoList = roomList.stream().map((room)-> mapToDto(room)).collect(Collectors.toList());
         return roomDtoList;

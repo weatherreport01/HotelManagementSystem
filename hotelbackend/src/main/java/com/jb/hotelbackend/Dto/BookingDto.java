@@ -2,36 +2,36 @@ package com.jb.hotelbackend.Dto;
 
 import com.jb.hotelbackend.Entity.RoomType;
 
-import java.time.LocalDateTime;
-import java.util.Objects;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.UUID;
 
 public class BookingDto {
     private UUID bookingId;
     private Long roomNumber;
-    private LocalDateTime fromDate;
-    private LocalDateTime toDate;
+    private LocalDate fromDate;
+    private LocalDate toDate;
     private String notes;
     private int numberOfPeople;
-    private LocalDateTime checkedInAt;
-    private LocalDateTime checkedOutAt;
+    private LocalTime checkInFrom;
+    private LocalTime checkOutBy;
     private RoomType roomType;
     private double totalToPay;
 
     public BookingDto() {
     }
 
-    public BookingDto(UUID bookingId, Long roomNumber, LocalDateTime fromDate, LocalDateTime toDate, String notes, RoomType roomType, int numberOfPeople, LocalDateTime checkedInAt, LocalDateTime checkedOutAt, double total) {
+    public BookingDto(UUID bookingId, Long roomNumber, LocalDate fromDate, LocalDate toDate, String notes, int numberOfPeople, LocalTime checkInFrom, LocalTime checkOutBy, RoomType roomType, double totalToPay) {
         this.bookingId = bookingId;
         this.roomNumber = roomNumber;
-        this.roomType = roomType;
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.notes = notes;
         this.numberOfPeople = numberOfPeople;
-        this.checkedInAt = checkedInAt;
-        this.checkedOutAt = checkedOutAt;
-        this.totalToPay = total;
+        this.checkInFrom = checkInFrom;
+        this.checkOutBy = checkOutBy;
+        this.roomType = roomType;
+        this.totalToPay = totalToPay;
     }
 
     public UUID getBookingId() {
@@ -50,19 +50,19 @@ public class BookingDto {
         this.roomNumber = roomNumber;
     }
 
-    public LocalDateTime getFromDate() {
+    public LocalDate getFromDate() {
         return fromDate;
     }
 
-    public void setFromDate(LocalDateTime fromDate) {
+    public void setFromDate(LocalDate fromDate) {
         this.fromDate = fromDate;
     }
 
-    public LocalDateTime getToDate() {
+    public LocalDate getToDate() {
         return toDate;
     }
 
-    public void setToDate(LocalDateTime toDate) {
+    public void setToDate(LocalDate toDate) {
         this.toDate = toDate;
     }
 
@@ -82,20 +82,20 @@ public class BookingDto {
         this.numberOfPeople = numberOfPeople;
     }
 
-    public LocalDateTime getCheckedInAt() {
-        return checkedInAt;
+    public LocalTime getCheckInFrom() {
+        return checkInFrom;
     }
 
-    public void setCheckedInAt(LocalDateTime checkedInAt) {
-        this.checkedInAt = checkedInAt;
+    public void setCheckInFrom(LocalTime checkInFrom) {
+        this.checkInFrom = checkInFrom;
     }
 
-    public LocalDateTime getCheckedOutAt() {
-        return checkedOutAt;
+    public LocalTime getCheckOutBy() {
+        return checkOutBy;
     }
 
-    public void setCheckedOutAt(LocalDateTime checkedOutAt) {
-        this.checkedOutAt = checkedOutAt;
+    public void setCheckOutBy(LocalTime checkedOutAt) {
+        this.checkOutBy = checkedOutAt;
     }
 
     public RoomType getRoomType() {
