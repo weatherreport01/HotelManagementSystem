@@ -60,7 +60,9 @@ public class RoomService implements IRoomService {
     // need to implement pagination
     @Override
     public List<RoomDto> getAllRooms() {
-        return null;
+
+        List<RoomEntity> result = ROOM_REPOSITORY.findAll();
+        return result.stream().map((room)-> mapToDto(room)).collect(Collectors.toList());
     }
 
     // should ONLY be accessed by the booking service. Do not create an endpoint to this service
