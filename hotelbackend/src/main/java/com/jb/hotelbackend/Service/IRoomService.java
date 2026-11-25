@@ -13,7 +13,7 @@ public interface IRoomService {
     RoomDto updateRoom(RoomDto roomDto, long id);
     void deleteRoom(long id);
     List<RoomDto> getAllRooms();
-    RoomEntity lockRoomForBooking(long id);
+    RoomEntity lockRoom(long id);
     List<RoomDto> getAvailableRooms(RoomType type, LocalDateTime fromDate, LocalDateTime toDate);
     RoomEntity getRoomEntityById(long id);
 }

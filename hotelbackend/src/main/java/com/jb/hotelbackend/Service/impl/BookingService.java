@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 public class BookingService implements IBookingService {
@@ -35,7 +34,6 @@ public class BookingService implements IBookingService {
 
         List<RoomDto> availableRooms = ROOM_SERVICE.getAvailableRooms(bookingDto.getRoomType(),bookingDto.getFromDate(),bookingDto.getToDate());
 
-        // should have a custom exception for no available rooms
         if(availableRooms.isEmpty()){
             throw new EntityNotFoundException("No available rooms");
         }
@@ -46,13 +44,16 @@ public class BookingService implements IBookingService {
 
         Random random = new Random();
         RoomDto pickedRoom = availableRooms.get(random.nextInt(availableRooms.size()));
-        RoomEntity room = ROOM_SERVICE.lockRoomForBooking(pickedRoom.getRoomNumber());
+        RoomEntity room = ROOM_SERVICE.lockRoom(pickedRoom.getRoomNumber());
 
 
         // check a booking hasn't just been created on the same room that overlaps before we locked the room
-        if (BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndFromDateLessThanAndToDateGreaterThan(room.getRoomNumber(),BookingStatus.CANCELLED,
-                bookingDto.getToDate(), bookingDto.getFromDate())){
-            throw new IllegalArgumentException("Booking already exists"); // need to make an exception for this
+        if (BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndFromDateLessThanAndToDateGreaterThan(
+                room.getRoomNumber(),
+                BookingStatus.CANCELLED,
+                bookingDto.getToDate(),
+                bookingDto.getFromDate())){
+            throw new IllegalArgumentException("Booking already exists");
         }
 
 
@@ -80,11 +81,21 @@ public class BookingService implements IBookingService {
 
         BookingEntity booking = BOOKING_REPOSITORY.findById(id).orElseThrow(()->new EntityNotFoundException("Booking not found"));
 
-        // implement locking to stop overlapping times or rooms
+        RoomEntity targetRoom = ROOM_SERVICE.lockRoom(bookingDto.getRoomNumber());
+
+        // check if there is already a booking between the time and date on that requested room
+        if(BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndFromDateLessThanAndToDateGreaterThan(
+                bookingDto.getRoomNumber(),
+                BookingStatus.CANCELLED,
+                bookingDto.getToDate(),
+                bookingDto.getFromDate()
+            )){
+                throw new IllegalArgumentException("Overlaps with another booking");
+            }
 
 
         booking.setNotes(bookingDto.getNotes());
-        booking.setRoom(ROOM_SERVICE.getRoomEntityById(bookingDto.getRoomNumber()));
+        booking.setRoom(targetRoom);
         booking.setFromDate(bookingDto.getFromDate());
         booking.setToDate(bookingDto.getToDate());
         booking.setCheckedInAt(bookingDto.getCheckedInAt());

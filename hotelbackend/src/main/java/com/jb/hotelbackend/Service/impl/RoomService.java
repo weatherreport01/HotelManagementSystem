@@ -64,7 +64,7 @@ public class RoomService implements IRoomService {
 
     // should ONLY be accessed by the booking service. Do not create an endpoint to this service
     @Override
-    public RoomEntity lockRoomForBooking(long id) {
+    public RoomEntity lockRoom(long id) {
         RoomEntity room = ROOM_REPOSITORY.findByIdForBooking(id);
         if (room == null){
             throw new EntityNotFoundException("Room not found");
