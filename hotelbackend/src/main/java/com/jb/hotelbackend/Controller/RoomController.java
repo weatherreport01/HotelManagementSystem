@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/")
 public class RoomController {
@@ -22,6 +24,10 @@ public class RoomController {
     @GetMapping("room/{id}")
     public ResponseEntity<RoomDto> getRoomById(@PathVariable long id){
         return ResponseEntity.ok(ROOM_SERVICE.getRoomById(id));
+    }
+    @GetMapping("room/getAll")
+    public ResponseEntity<List<RoomDto>> getRooms(){
+        return ResponseEntity.ok(ROOM_SERVICE.getAllRooms());
     }
 
     @PostMapping("room/create")
