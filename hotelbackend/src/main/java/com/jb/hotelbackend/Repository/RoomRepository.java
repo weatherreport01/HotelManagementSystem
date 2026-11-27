@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 public interface RoomRepository extends JpaRepository<RoomEntity, Long> {
 
@@ -18,12 +19,12 @@ public interface RoomRepository extends JpaRepository<RoomEntity, Long> {
             "WHERE r.roomType = :type " +
             "AND NOT EXISTS (SELECT b FROM BookingEntity b WHERE b.room = r AND b.fromDate < :toDate AND b.toDate > :fromDate " +
                         "AND b.status != :status)")
-    List<RoomEntity> findAvailableRooms(@Param("type") RoomType type,
+    Optional<List<RoomEntity>> findAvailableRooms(@Param("type") RoomType type,
                                         @Param("fromDate") LocalDate fromDate,
                                         @Param("toDate") LocalDate toDate,
                                         @Param("status")BookingStatus cancelledStatus);
 
     @Lock(LockModeType.OPTIMISTIC_FORCE_INCREMENT)
     @Query("SELECT r FROM RoomEntity r WHERE r.roomNumber = :id")
-    RoomEntity findByIdForBooking(@Param("id") long id);
+    Optional<RoomEntity> findByIdForBooking(@Param("id") long id);
 }

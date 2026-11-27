@@ -70,19 +70,15 @@ public class RoomService implements IRoomService {
     // should ONLY be accessed by the booking service. Do not create an endpoint to this service
     @Override
     public RoomEntity lockRoom(long id) {
-        RoomEntity room = ROOM_REPOSITORY.findByIdForBooking(id);
-        if (room == null){
-            throw new EntityNotFoundException("Room not found");
-        }
-        else{
-            ROOM_REPOSITORY.flush();
-            return room;
-        }
+        RoomEntity room = ROOM_REPOSITORY.findByIdForBooking(id).orElseThrow(()-> new EntityNotFoundException("Room not found"));
+        ROOM_REPOSITORY.flush();
+        return room;
+
     }
 
     @Override
     public List<RoomDto> getAvailableRooms(RoomType type, LocalDate fromDate, LocalDate toDate) {
-        List<RoomEntity> roomList = ROOM_REPOSITORY.findAvailableRooms(type, fromDate, toDate, BookingStatus.CANCELLED);
+        List<RoomEntity> roomList = ROOM_REPOSITORY.findAvailableRooms(type, fromDate, toDate, BookingStatus.CANCELLED).orElseThrow(()-> new EntityNotFoundException("No rooms found"));
         List<RoomDto> roomDtoList = roomList.stream().map((room)-> mapToDto(room)).collect(Collectors.toList());
         return roomDtoList;
     }
