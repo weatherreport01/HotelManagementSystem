@@ -55,6 +55,7 @@ jobs:
         JDBC_DATABASE_URL: jdbc:postgresql://localhost:5432/hotel
         JDBC_DATABASE_USERNAME: user
         JDBC_DATABASE_PASSWORD: test
+        JWT_SECRET: ${{ secrets.JWT_SECRET }}
       run: mvn -B package --file hotelbackend/pom.xml
       
     - name: Login to Github Container Registry
