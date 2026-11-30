@@ -26,10 +26,9 @@ public class AuthenticationService implements IAuthenticationService {
     private final Long JWT_EXPIRY_MS = 86400000L; // hard coded as 24hrs
 
 
-    public AuthenticationService(AuthenticationManager AUTHENTICATION_MANAGER, UserDetailsService USER_DETAILS_SERVICE, String secretKey) {
+    public AuthenticationService(AuthenticationManager AUTHENTICATION_MANAGER, UserDetailsService USER_DETAILS_SERVICE) {
         this.AUTHENTICATION_MANAGER = AUTHENTICATION_MANAGER;
         this.USER_DETAILS_SERVICE = USER_DETAILS_SERVICE;
-        this.secretKey = secretKey;
     }
 
     @Override
