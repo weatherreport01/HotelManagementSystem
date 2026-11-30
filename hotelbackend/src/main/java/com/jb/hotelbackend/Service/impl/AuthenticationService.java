@@ -50,6 +50,11 @@ public class AuthenticationService implements IAuthenticationService {
                 .compact();
     }
 
+    @Override
+    public UserDetails validateToken(String token) {
+        return null;
+    }
+
     private Key getSigningKey(){
         byte[] keyBytes = secretKey.getBytes();
         return Keys.hmacShaKeyFor(keyBytes);
