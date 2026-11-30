@@ -1,5 +1,5 @@
 FROM eclipse-temurin:25-jre
 
-COPY target/*.jar bookingBackend.jar
+COPY target/hotelbackend-*.jar bookingBackend.jar
 
 ENTRYPOINT ["java", "-jar", "bookingBackend.jar"]
