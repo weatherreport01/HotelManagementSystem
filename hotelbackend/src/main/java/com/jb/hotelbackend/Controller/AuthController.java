@@ -2,13 +2,12 @@ package com.jb.hotelbackend.Controller;
 
 import com.jb.hotelbackend.Dto.AuthDto;
 import com.jb.hotelbackend.Dto.LoginRequest;
-import com.jb.hotelbackend.Repository.UserRepository;
+import com.jb.hotelbackend.Dto.RegisterRequest;
+import com.jb.hotelbackend.Dto.UserDto;
 import com.jb.hotelbackend.Service.IAuthenticationService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,5 +30,11 @@ public class AuthController {
         response.setToken(token);
         response.setExpiresIn(86400);
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("auth/register")
+    public ResponseEntity<UserDto> register(@RequestBody RegisterRequest registerRequest){
+        UserDto userDto = authenticationService.register(registerRequest);
+        return new ResponseEntity<UserDto>(userDto, HttpStatus.CREATED);
     }
 }
