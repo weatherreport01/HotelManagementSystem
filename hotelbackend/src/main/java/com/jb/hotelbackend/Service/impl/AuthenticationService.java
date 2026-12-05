@@ -10,6 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
+import javax.crypto.SecretKey;
 import java.security.Key;
 import java.util.Date;
 
@@ -51,10 +52,20 @@ public class AuthenticationService implements IAuthenticationService {
 
     @Override
     public UserDetails validateToken(String token) {
-        return null;
+        String username = extractUsernameFromToken(token);
+        return USER_DETAILS_SERVICE.loadUserByUsername(username);
     }
 
-    private Key getSigningKey(){
+    private String extractUsernameFromToken(String token){
+        return Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+    }
+
+    private SecretKey getSigningKey(){
         byte[] keyBytes = secretKey.getBytes();
         return Keys.hmacShaKeyFor(keyBytes);
     }
