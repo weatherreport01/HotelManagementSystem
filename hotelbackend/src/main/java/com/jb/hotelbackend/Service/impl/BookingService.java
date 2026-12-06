@@ -19,6 +19,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class BookingService implements IBookingService {
@@ -124,7 +125,8 @@ public class BookingService implements IBookingService {
 
     @Override
     public List<BookingDto> getBookingsByEmail(String email) {
-        return null;
+        List<BookingEntity> userBookings = BOOKING_REPOSITORY.findAllByUser_Email(email);
+        return userBookings.stream().map((booking) -> mapToDto(booking)).collect(Collectors.toList());
     }
 
     private BookingDto mapToDto(BookingEntity booking){

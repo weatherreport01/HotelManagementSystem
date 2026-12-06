@@ -5,9 +5,11 @@ import com.jb.hotelbackend.Entity.BookingStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 public interface BookingRepository extends JpaRepository<BookingEntity, UUID> {
 
     boolean existsByRoom_RoomNumberAndStatusNotAndFromDateLessThanAndToDateGreaterThan(long roomId, BookingStatus status, LocalDate toDate, LocalDate fromDate);
+    List<BookingEntity> findAllByUser_Email(String email);
 }
