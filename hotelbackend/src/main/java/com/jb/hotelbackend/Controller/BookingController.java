@@ -29,7 +29,7 @@ public class BookingController {
         BookingDto response = BOOKING_SERVICE.getBookingById(id);
         return ResponseEntity.ok(response);
     }
-    @GetMapping("booking/bookings/{id}")
+    @GetMapping("booking/bookings")
     public ResponseEntity<List<BookingDto>> getUserBookings(@AuthenticationPrincipal CustomUserDetails userDetails){
         List<BookingDto> response= BOOKING_SERVICE.getBookingsByEmail(userDetails.getUsername());
         return new ResponseEntity<>(response,HttpStatus.OK);
