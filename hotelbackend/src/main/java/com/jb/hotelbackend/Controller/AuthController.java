@@ -18,6 +18,10 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
     private IAuthenticationService authenticationService;
 
+    public AuthController(IAuthenticationService authenticationService) {
+        this.authenticationService = authenticationService;
+    }
+
     @PostMapping("auth/login")
     public ResponseEntity<AuthDto> login(@RequestBody LoginRequest loginRequest){
         UserDetails userDetails = authenticationService.authenticate(
