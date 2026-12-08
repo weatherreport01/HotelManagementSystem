@@ -36,8 +36,8 @@ public class BookingController {
     }
 
     @PostMapping("booking/create")
-    public ResponseEntity<BookingDto> createBooking(@RequestBody CreateBookingRequest bookingRequest){
-        BookingDto response = BOOKING_SERVICE.createBooking(bookingRequest);
+    public ResponseEntity<BookingDto> createBooking(@AuthenticationPrincipal CustomUserDetails userDetails,@RequestBody CreateBookingRequest bookingRequest){
+        BookingDto response = BOOKING_SERVICE.createBooking(bookingRequest, userDetails.getUsername());
         return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
 
