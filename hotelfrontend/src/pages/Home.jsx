@@ -1,3 +1,4 @@
+import { Header } from "../components/header";
 
 
 export function Home(){
@@ -7,5 +8,10 @@ export function Home(){
 
 
 
-    return (<></>);
+    return (
+        <>
+            <Header/>
+
+        </>
+    );
 }

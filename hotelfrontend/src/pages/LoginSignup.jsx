@@ -1,3 +1,4 @@
+import { Header } from "../components/header";
 import { useState } from "react";
 import axios from "axios";
 export function LoginSignup(){
@@ -46,17 +47,20 @@ export function LoginSignup(){
 
     return(
         <>
+            <Header/>
             {loginOption == true && (
                 <>
                 <form onSubmit={handleLoginRequest}>
                     <input type="email" 
                         value={email} 
+                        placeholder="email"
                         onChange={(e) => setEmail(e.target.value)}
                         required
                     />
 
                     <input type="password"
                         value={password}
+                        placeholder="password"
                         onChange={(e) => setPassword(e.target.value)}
                         required
                     />
@@ -64,25 +68,29 @@ export function LoginSignup(){
                     <button type="submit">Login</button>
                 </form>
                 </>
-            )};
+            )}
 
             {loginOption == false && (
                 <>
                 <form onSubmit={handleSignupRequest}>
                     <input value={name}
+                        placeholder="name"
                         onChange={(e) => setName(e.target.value)}
                         required
                     />
                     <input type="email"
                         value={email}
+                        placeholder="email"
                         onChange={(e) => setEmail(e.target.value)}
                         required
                     />
                     <input type="password"
                         value={password}
+                        placeholder="password"
                         onChange={(e) => setPassword(e.target.value)}
                         required
                     />
+                    <button type="submit">Sign up</button>
 
                 </form>
                 </>

@@ -1,3 +1,4 @@
+import { Header } from "../components/header";
 import axios from "axios";
 import { useState } from "react";
 
@@ -11,7 +12,7 @@ export function Booking(){
     const sendBookingRequest = async ()=>{
         const token = localStorage.getItem("hotelBookingToken");
         try {
-            const response = await axios.post('http://localhost:8080/api/v1/booking/create',
+            await axios.post('http://localhost:8080/api/v1/booking/create',
                 {
                     
                     toDate: toDate,
@@ -22,7 +23,7 @@ export function Booking(){
                     headers: { Authorization: `Bearer ${token}`}
                 }
             );
-            setFeedback("Booking Confirmed!");
+            setFeedback("Booking Confirmed!"); // maybe provide a summary of the booking instead of this
         } catch(error) {
             setFeedback("Error: "+ error.message);
         };
@@ -32,17 +33,17 @@ Prompt user with drop down boxes
 |
 \/
 
-After selecting manage booking, it will search to see availablity. 
+After selecting manage booking, it will search to see availablity. < -- still haven't implemented this. Need an endpoint that will return a status code
 
 |
 \/
 
-User is prompted to sign in.
+If User is not signed in, they are redirected to login page < -- still havent implemented this redirect yet. we just assume the user is logged in
 
 |
 \/
 
-Request is sent to the backend
+Request is sent to the backend 
 
 |
 \/
@@ -52,8 +53,9 @@ Booking is confirmed or failed and will inform the user of the result.
 
     return(
         <>
-
+            <Header/>
             <div>
+                <form onSubmit={sendBookingRequest}>
                 <select onChange={(e) => setRoomType(e.target.value)}>
                     <option value="SINGLE_ROOM">Single Room</option>
                     <option value="DOUBLE_ROOM">Double Room</option>
@@ -76,14 +78,11 @@ Booking is confirmed or failed and will inform the user of the result.
                     min={fromDate}
                 />
                 </label>
+                <button type="submit">Confirm Booking</button>
+                </form>
+                {feedback}
             </div>
-            {roomType != null && fromDate !=null && toDate !=null && (
-                <>
-                    <button onClick={sendBookingRequest}>Confirm Booking</button>
-                    {feedback}
-                </>
-            )}
-        
+            
         </>
     );
 }
