@@ -55,7 +55,7 @@ public class BookingService implements IBookingService {
         RoomEntity room = ROOM_SERVICE.lockRoom(pickedRoom.getRoomNumber());
 
 
-        if (BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndIdNotAndFromDateLessThanAndToDateGreaterThan(
+        if (BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndBookingIdNotAndFromDateLessThanAndToDateGreaterThan(
                 room.getRoomNumber(),
                 BookingStatus.CANCELLED,
                 null, // no booking id to exclude so is set to null
@@ -91,7 +91,7 @@ public class BookingService implements IBookingService {
         RoomEntity targetRoom = ROOM_SERVICE.lockRoom(bookingDto.getRoomNumber());
 
         // check if there is already a booking between the time and date on that requested room
-        if(BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndIdNotAndFromDateLessThanAndToDateGreaterThan(
+        if(BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndBookingIdNotAndFromDateLessThanAndToDateGreaterThan(
                 bookingDto.getRoomNumber(),
                 BookingStatus.CANCELLED,
                 bookingId,

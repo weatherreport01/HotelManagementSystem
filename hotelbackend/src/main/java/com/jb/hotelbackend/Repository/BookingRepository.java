@@ -10,10 +10,10 @@ import java.util.UUID;
 
 public interface BookingRepository extends JpaRepository<BookingEntity, UUID> {
 
-    boolean existsByRoom_RoomNumberAndStatusNotAndIdNotAndFromDateLessThanAndToDateGreaterThan(
+    boolean existsByRoom_RoomNumberAndStatusNotAndBookingIdNotAndFromDateLessThanAndToDateGreaterThan(
             long roomNumber,
             BookingStatus status,
-            UUID id,
+            UUID bookingId,
             LocalDate toDate,
             LocalDate fromDate);
     List<BookingEntity> findAllByUser_Email(String email);
