@@ -69,7 +69,7 @@ public class AuthenticationService implements IAuthenticationService {
 
     @Override
     public UserDto register(RegisterRequest registerRequest) {
-        if (USER_REPOSITORY.findByEmail(registerRequest.getEmail()).isEmpty()){
+        if (USER_REPOSITORY.findByEmail(registerRequest.getEmail()).isPresent()){
             throw new IllegalArgumentException("Email already exists");
         }
         UserEntity userEntity = new UserEntity();
