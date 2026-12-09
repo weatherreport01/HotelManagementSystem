@@ -14,14 +14,14 @@ public class BookingEntity {
     private UUID bookingId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "roomNumber")
+    @JoinColumn(name = "room_Id")
     private RoomEntity room;
 
     private LocalDate fromDate;
     private LocalDate toDate;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "userId")
+    @JoinColumn(name = "user_Id")
     private UserEntity user;
 
     private String notes;

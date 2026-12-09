@@ -7,16 +7,18 @@ import com.jb.hotelbackend.Entity.RoomEntity;
 import com.jb.hotelbackend.Entity.RoomType;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 public interface IRoomService {
     RoomDto createRoom(CreateRoomRequest roomDto);
     RoomDto getRoomById(long id);
-    RoomDto updateRoom(UpdateRoomRequest roomDto, long id);
-    void deleteRoom(long id);
+    RoomDto updateRoom(UpdateRoomRequest roomDto, int roomNumber);
+    void deleteRoom(int roomNumber);
     List<RoomDto> getAllRooms();
-    RoomEntity lockRoom(long id);
+    RoomEntity lockRoom(UUID id);
     List<RoomDto> getAvailableRooms(RoomType type, LocalDate fromDate, LocalDate toDate);
     RoomEntity getRoomEntityById(long id);
+    UUID getRoomIdFromRoomNumber(int roomNumber);
+    RoomDto getRoomByRoomNumber(int roomNumber);
 }

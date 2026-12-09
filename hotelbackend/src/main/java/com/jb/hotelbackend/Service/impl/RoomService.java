@@ -14,8 +14,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -45,8 +45,8 @@ public class RoomService implements IRoomService {
     }
 
     @Override
-    public RoomDto updateRoom(UpdateRoomRequest roomDto, long id) {
-        RoomEntity room = ROOM_REPOSITORY.findById(id).orElseThrow(()->new EntityNotFoundException("Room not found"));
+    public RoomDto updateRoom(UpdateRoomRequest roomDto, int roomNumber) {
+        RoomEntity room = ROOM_REPOSITORY.findByRoomNumber(roomNumber).orElseThrow(()->new EntityNotFoundException("Room not found"));
         room.setRoomType(roomDto.getRoomType());
         // should also allow to change room status
         RoomEntity updatedRoom = ROOM_REPOSITORY.save(room);
@@ -54,8 +54,8 @@ public class RoomService implements IRoomService {
     }
 
     @Override
-    public void deleteRoom(long id) {
-        RoomEntity room = ROOM_REPOSITORY.findById(id).orElseThrow(()->new EntityNotFoundException("Room not found"));
+    public void deleteRoom(int roomNumber) {
+        RoomEntity room = ROOM_REPOSITORY.findByRoomNumber(roomNumber).orElseThrow(()->new EntityNotFoundException("Room not found"));
         ROOM_REPOSITORY.delete(room);
     }
 
@@ -69,7 +69,7 @@ public class RoomService implements IRoomService {
 
     // should ONLY be accessed by the booking service. Do not create an endpoint to this service
     @Override
-    public RoomEntity lockRoom(long id) {
+    public RoomEntity lockRoom(UUID id) {
         RoomEntity room = ROOM_REPOSITORY.findByIdForBooking(id).orElseThrow(()-> new EntityNotFoundException("Room not found"));
         ROOM_REPOSITORY.flush();
         return room;
@@ -88,20 +88,32 @@ public class RoomService implements IRoomService {
         return ROOM_REPOSITORY.findById(id).orElseThrow(()-> new EntityNotFoundException("Room not found"));
     }
 
+    @Override
+    public UUID getRoomIdFromRoomNumber(int roomNumber) {
+        return ROOM_REPOSITORY.findByRoomNumber(roomNumber).orElseThrow(()-> new EntityNotFoundException("Room Not found")).getRoomId();
+    }
+
+    @Override
+    public RoomDto getRoomByRoomNumber(int roomNumber) {
+        return mapToDto(ROOM_REPOSITORY.findByRoomNumber(roomNumber).orElseThrow(()-> new EntityNotFoundException("Room Not found")));
+    }
+
 
     // Mappers
     private RoomEntity mapToEntity(RoomDto roomDto){
         RoomEntity room = new RoomEntity();
+        room.setRoomId(roomDto.getRoomId());
         room.setRoomNumber(roomDto.getRoomNumber());
         room.setRoomType(roomDto.getRoomType());
-        room.setStatus(RoomStatus.CLEAN); // should change this - temp value
+        room.setStatus(roomDto.getRoomStatus());
         return room;
     }
 
     private RoomDto mapToDto(RoomEntity room){
         RoomDto roomDto = new RoomDto();
-        roomDto.setRoomNumber(room.getRoomNumber());
+        roomDto.setRoomId(room.getRoomId());
         roomDto.setRoomType(room.getRoomType());
+        roomDto.setRoomNumber(room.getRoomNumber());
         return roomDto;
     }
 }

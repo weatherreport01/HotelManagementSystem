@@ -1,15 +1,13 @@
 package com.jb.hotelbackend.Dto;
 
-import com.jb.hotelbackend.Entity.RoomType;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.UUID;
 
 public class UpdateBookingRequest {
-    private long roomNumber;
+    private int roomNumber;
     private LocalDate toDate;
     private LocalDate fromDate;
-    private RoomType roomType;
     private String notes;
     private int numberOfPeople;
     private LocalTime checkInFrom;
@@ -18,22 +16,21 @@ public class UpdateBookingRequest {
     public UpdateBookingRequest() {
     }
 
-    public UpdateBookingRequest(long roomNumber, LocalDate toDate, LocalDate fromDate, RoomType roomType, String notes, int numberOfPeople, LocalTime checkInFrom, LocalTime checkOutBy) {
+    public UpdateBookingRequest(int roomNumber, LocalDate toDate, LocalDate fromDate, String notes, int numberOfPeople, LocalTime checkInFrom, LocalTime checkOutBy) {
         this.roomNumber = roomNumber;
         this.toDate = toDate;
         this.fromDate = fromDate;
-        this.roomType = roomType;
         this.notes = notes;
         this.numberOfPeople = numberOfPeople;
         this.checkInFrom = checkInFrom;
         this.checkOutBy = checkOutBy;
     }
 
-    public long getRoomNumber() {
+    public int getRoomNumber() {
         return roomNumber;
     }
 
-    public void setRoomNumber(long roomNumber) {
+    public void setRoomNumber(int roomNumber) {
         this.roomNumber = roomNumber;
     }
 
@@ -51,14 +48,6 @@ public class UpdateBookingRequest {
 
     public void setFromDate(LocalDate fromDate) {
         this.fromDate = fromDate;
-    }
-
-    public RoomType getRoomType() {
-        return roomType;
-    }
-
-    public void setRoomType(RoomType roomType) {
-        this.roomType = roomType;
     }
 
     public String getNotes() {

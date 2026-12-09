@@ -21,9 +21,9 @@ public class RoomController {
         this.ROOM_SERVICE = ROOM_SERVICE;
     }
 
-    @GetMapping("room/{id}")
-    public ResponseEntity<RoomDto> getRoomById(@PathVariable long id){
-        return ResponseEntity.ok(ROOM_SERVICE.getRoomById(id));
+    @GetMapping("room/{roomNumber}")
+    public ResponseEntity<RoomDto> getRoomByRoomNumber(@PathVariable("roomNumber") int roomNumber){
+        return ResponseEntity.ok(ROOM_SERVICE.getRoomByRoomNumber(roomNumber));
     }
     @GetMapping("room/getAll")
     public ResponseEntity<List<RoomDto>> getRooms(){
@@ -35,14 +35,14 @@ public class RoomController {
         return new ResponseEntity<>(ROOM_SERVICE.createRoom(roomDto), HttpStatus.CREATED);
     }
 
-    @PutMapping("room/{id}/update")
-    public ResponseEntity<RoomDto> updateRoom(@RequestBody UpdateRoomRequest roomDto, @PathVariable("id") long id){
-        RoomDto response = ROOM_SERVICE.updateRoom(roomDto,id);
+    @PutMapping("room/{roomNumber}/update")
+    public ResponseEntity<RoomDto> updateRoom(@RequestBody UpdateRoomRequest roomDto, @PathVariable("roomNumber") int roomNumber){
+        RoomDto response = ROOM_SERVICE.updateRoom(roomDto,roomNumber);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
-    @DeleteMapping("room/{id}/delete")
-    public ResponseEntity<String> deleteRoom(@PathVariable("id") long id ){
-        ROOM_SERVICE.deleteRoom(id);
-        return new ResponseEntity<>("Deleted room", HttpStatus.OK);
+    @DeleteMapping("room/{roomNumber}/delete")
+    public ResponseEntity<Void> deleteRoom(@PathVariable("roomNumber") int roomNumber ){
+        ROOM_SERVICE.deleteRoom(roomNumber);
+        return ResponseEntity.ok().build();
     }
 }

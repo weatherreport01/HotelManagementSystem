@@ -8,7 +8,8 @@ import java.util.UUID;
 
 public class BookingDto {
     private UUID bookingId;
-    private Long roomNumber;
+    private UUID roomId;
+    private int roomNumber;
     private LocalDate fromDate;
     private LocalDate toDate;
     private String notes;
@@ -21,13 +22,14 @@ public class BookingDto {
     public BookingDto() {
     }
 
-    public BookingDto(UUID bookingId, Long roomNumber, LocalDate fromDate, LocalDate toDate, String notes, int numberOfPeople, LocalTime checkInFrom, LocalTime checkOutBy, RoomType roomType, double totalToPay) {
+    public BookingDto(UUID bookingId, UUID roomId, int roomNumber, LocalDate fromDate, LocalDate toDate, int numberOfPeople, String notes, LocalTime checkInFrom, LocalTime checkOutBy, RoomType roomType, double totalToPay) {
         this.bookingId = bookingId;
+        this.roomId = roomId;
         this.roomNumber = roomNumber;
         this.fromDate = fromDate;
         this.toDate = toDate;
-        this.notes = notes;
         this.numberOfPeople = numberOfPeople;
+        this.notes = notes;
         this.checkInFrom = checkInFrom;
         this.checkOutBy = checkOutBy;
         this.roomType = roomType;
@@ -42,12 +44,12 @@ public class BookingDto {
         this.bookingId = bookingId;
     }
 
-    public Long getRoomNumber() {
-        return roomNumber;
+    public UUID getRoomId() {
+        return roomId;
     }
 
-    public void setRoomNumber(Long roomNumber) {
-        this.roomNumber = roomNumber;
+    public void setRoomId(UUID roomId) {
+        this.roomId = roomId;
     }
 
     public LocalDate getFromDate() {
@@ -112,5 +114,13 @@ public class BookingDto {
 
     public void setTotalToPay(double totalToPay) {
         this.totalToPay = totalToPay;
+    }
+
+    public int getRoomNumber() {
+        return roomNumber;
+    }
+
+    public void setRoomNumber(int roomNumber) {
+        this.roomNumber = roomNumber;
     }
 }

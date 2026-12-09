@@ -52,11 +52,11 @@ public class BookingService implements IBookingService {
 
         Random random = new Random();
         RoomDto pickedRoom = availableRooms.get(random.nextInt(availableRooms.size()));
-        RoomEntity room = ROOM_SERVICE.lockRoom(pickedRoom.getRoomNumber());
+        RoomEntity room = ROOM_SERVICE.lockRoom(pickedRoom.getRoomId());
 
 
-        if (BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndBookingIdNotAndFromDateLessThanAndToDateGreaterThan(
-                room.getRoomNumber(),
+        if (BOOKING_REPOSITORY.existsByRoom_RoomIdAndStatusNotAndBookingIdNotAndFromDateLessThanAndToDateGreaterThan(
+                room.getRoomId(),
                 BookingStatus.CANCELLED,
                 null, // no booking id to exclude so is set to null
                 bookingDto.getToDate(),
@@ -88,11 +88,16 @@ public class BookingService implements IBookingService {
 
         BookingEntity booking = BOOKING_REPOSITORY.findById(bookingId).orElseThrow(()->new EntityNotFoundException("Booking not found"));
 
-        RoomEntity targetRoom = ROOM_SERVICE.lockRoom(bookingDto.getRoomNumber());
+        UUID roomId = ROOM_SERVICE.getRoomIdFromRoomNumber(bookingDto.getRoomNumber());
+        RoomEntity targetRoom = ROOM_SERVICE.lockRoom(roomId);
+
+        if(bookingDto.getToDate().isBefore(bookingDto.getFromDate())){
+            throw new IllegalArgumentException("Invalid date range");
+        }
 
         // check if there is already a booking between the time and date on that requested room
-        if(BOOKING_REPOSITORY.existsByRoom_RoomNumberAndStatusNotAndBookingIdNotAndFromDateLessThanAndToDateGreaterThan(
-                bookingDto.getRoomNumber(),
+        if(BOOKING_REPOSITORY.existsByRoom_RoomIdAndStatusNotAndBookingIdNotAndFromDateLessThanAndToDateGreaterThan(
+                roomId,
                 BookingStatus.CANCELLED,
                 bookingId,
                 bookingDto.getToDate(),
@@ -140,7 +145,10 @@ public class BookingService implements IBookingService {
         bookingDto.setFromDate(booking.getFromDate());
         bookingDto.setToDate(booking.getToDate());
         bookingDto.setNumberOfPeople(booking.getNumberOfPeople());
+        bookingDto.setRoomId(booking.getRoom().getRoomId());
         bookingDto.setRoomNumber(booking.getRoom().getRoomNumber());
+        bookingDto.setRoomType(booking.getRoom().getRoomType());
+        bookingDto.setTotalToPay(booking.getTotalToPay());
         return bookingDto;
     }
 

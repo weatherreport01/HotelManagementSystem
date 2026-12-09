@@ -12,6 +12,7 @@ import org.springframework.data.repository.query.Param;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface RoomRepository extends JpaRepository<RoomEntity, Long> {
 
@@ -25,6 +26,8 @@ public interface RoomRepository extends JpaRepository<RoomEntity, Long> {
                                         @Param("status")BookingStatus cancelledStatus);
 
     @Lock(LockModeType.OPTIMISTIC_FORCE_INCREMENT)
-    @Query("SELECT r FROM RoomEntity r WHERE r.roomNumber = :id")
-    Optional<RoomEntity> findByIdForBooking(@Param("id") long id);
+    @Query("SELECT r FROM RoomEntity r WHERE r.roomId = :id")
+    Optional<RoomEntity> findByIdForBooking(@Param("id") UUID id);
+
+    Optional<RoomEntity> findByRoomNumber(int roomNumber);
 }

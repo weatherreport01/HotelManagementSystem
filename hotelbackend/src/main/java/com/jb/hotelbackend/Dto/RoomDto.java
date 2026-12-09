@@ -4,30 +4,30 @@ package com.jb.hotelbackend.Dto;
 import com.jb.hotelbackend.Entity.RoomStatus;
 import com.jb.hotelbackend.Entity.RoomType;
 
-import java.util.Objects;
+import java.util.UUID;
 
 public class RoomDto {
-    private long roomNumber;
+    private UUID roomId;
+    private int roomNumber;
     private RoomType roomType;
     private RoomStatus roomStatus;
-    private double pricePerNight;
 
-    public RoomDto(long roomNumber, RoomType roomType, double price, RoomStatus roomStatus) {
+    public RoomDto(UUID roomId, int roomNumber, RoomType roomType, RoomStatus roomStatus) {
+        this.roomId = roomId;
         this.roomNumber = roomNumber;
         this.roomType = roomType;
-        this.pricePerNight = price;
         this.roomStatus = roomStatus;
     }
 
     public RoomDto() {
     }
 
-    public long getRoomNumber() {
-        return roomNumber;
+    public UUID getRoomId() {
+        return roomId;
     }
 
-    public void setRoomNumber(long roomNumber) {
-        this.roomNumber = roomNumber;
+    public void setRoomId(UUID roomId) {
+        this.roomId = roomId;
     }
 
     public RoomType getRoomType() {
@@ -38,12 +38,12 @@ public class RoomDto {
         this.roomType = roomType;
     }
 
-    public double getPricePerNight() {
-        return pricePerNight;
+    public int getRoomNumber() {
+        return roomNumber;
     }
 
-    public void setPricePerNight(double pricePerNight) {
-        this.pricePerNight = pricePerNight;
+    public void setRoomNumber(int roomNumber) {
+        this.roomNumber = roomNumber;
     }
 
     public RoomStatus getRoomStatus() {
@@ -57,9 +57,10 @@ public class RoomDto {
     @Override
     public String toString() {
         return "RoomDto{" +
-                "roomNumber=" + roomNumber +
+                "roomId=" + roomId +
+                ", roomNumber=" + roomNumber +
                 ", roomType=" + roomType +
-                ", pricePerNight=" + pricePerNight +
+                ", roomStatus=" + roomStatus +
                 '}';
     }
 }

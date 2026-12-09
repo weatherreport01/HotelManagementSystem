@@ -1,37 +1,41 @@
 package com.jb.hotelbackend.Entity;
 
 import jakarta.persistence.*;
-import java.util.Objects;
+
+import java.util.UUID;
 
 @Entity
 public class RoomEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long roomNumber; // the hotel will have around 100 rooms
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID roomId;
+    @Column(nullable = false,unique = true)
+    private int roomNumber; // hotel will have around 100 rooms
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private RoomType roomType;
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private RoomStatus status;
-    private double pricePerNight;
     @Version
     private Long version;
 
 
-    public RoomEntity(RoomType roomType, RoomStatus status, double roomPrice) {
+    public RoomEntity(UUID roomId, int roomNumber, RoomType roomType, RoomStatus status) {
+        this.roomId = roomId;
+        this.roomNumber = roomNumber;
         this.roomType = roomType;
-        this.status = status;
-        this.pricePerNight = roomPrice;
-    }
+        this.status = status;}
 
     public RoomEntity() {
     }
 
-    public long getRoomNumber() {
-        return roomNumber;
+    public UUID getRoomId() {
+        return roomId;
     }
 
-    public void setRoomNumber(long roomNumber) {
-        this.roomNumber = roomNumber;
+    public void setRoomId(UUID roomId) {
+        this.roomId = roomId;
     }
 
     public RoomType getRoomType() {
@@ -50,21 +54,21 @@ public class RoomEntity {
         this.status = status;
     }
 
-    public double getPricePerNight() {
-        return pricePerNight;
+    public void setRoomNumber(int roomNumber) {
+        this.roomNumber = roomNumber;
     }
 
-    public void setPricePerNight(double pricePerNight) {
-        this.pricePerNight = pricePerNight;
+    public int getRoomNumber() {
+        return roomNumber;
     }
 
     @Override
     public String toString() {
         return "RoomEntity{" +
-                "roomNumber=" + roomNumber +
+                "roomId=" + roomId +
+                ", roomNumber=" + roomNumber +
                 ", roomType=" + roomType +
                 ", status=" + status +
-                ", pricePerNight=" + pricePerNight +
                 '}';
     }
 }
