@@ -31,6 +31,7 @@ public class RoomService implements IRoomService {
     @Override
     public RoomDto createRoom(CreateRoomRequest roomDto) {
         RoomEntity room = new RoomEntity();
+        room.setRoomNumber(roomDto.getRoomNumber());
         room.setRoomType(roomDto.getRoomType());
         room.setStatus(RoomStatus.CLEAN); // change this later
         ROOM_REPOSITORY.save(room);
@@ -114,6 +115,7 @@ public class RoomService implements IRoomService {
         roomDto.setRoomId(room.getRoomId());
         roomDto.setRoomType(room.getRoomType());
         roomDto.setRoomNumber(room.getRoomNumber());
+        roomDto.setRoomStatus(room.getStatus());
         return roomDto;
     }
 }

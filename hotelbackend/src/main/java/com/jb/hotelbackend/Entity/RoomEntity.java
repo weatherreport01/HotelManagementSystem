@@ -21,8 +21,7 @@ public class RoomEntity {
     private Long version;
 
 
-    public RoomEntity(UUID roomId, int roomNumber, RoomType roomType, RoomStatus status) {
-        this.roomId = roomId;
+    public RoomEntity(int roomNumber, RoomType roomType, RoomStatus status) {
         this.roomNumber = roomNumber;
         this.roomType = roomType;
         this.status = status;}
