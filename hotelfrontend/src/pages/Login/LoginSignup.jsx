@@ -1,4 +1,4 @@
-import { Header } from "../components/header";
+import { Header } from "../../components/header";
 import { useState } from "react";
 import axios from "axios";
 export function LoginSignup(){
@@ -8,6 +8,7 @@ export function LoginSignup(){
     const [password, setPassword] = useState("");
     const [feedback, setFeedback] = useState("");
     const [name, setName] = useState("");
+    
     const handleLoginRequest = async (e) => {
         e.preventDefault();
         try{

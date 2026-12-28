@@ -1,4 +1,4 @@
-import { Header } from "../components/header";
+import { Header } from "../../components/header";
 import axios from "axios";
 import { useState } from "react";
 
