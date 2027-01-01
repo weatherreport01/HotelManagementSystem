@@ -9,30 +9,25 @@ export function Header(){
 
     return(
         <div className="header">
-            <div className="left-section">
-                <Link to="/" className="header-link">
-                    Home
-                </Link>
-            </div>
+            <Link to="/" className="header-link">
+                Home
+            </Link>
 
-            <div className="middle-section">
-                <Link to="book" className="header-link">
-                    Booking
-                </Link>
+            <Link to="book" className="header-link">
+                Booking
+            </Link>
 
-                <Link to="manage" className="header-link">
-                    Manage Bookings
-                </Link>
+            <Link to="manage" className="header-link">
+                Manage Bookings
+            </Link>
                 
-            </div>
 
-            <div className="right-section">
-                <Link to="login" className="header-link">
-                    Login/Signup
-                </Link>
+            <Link to="login" className="header-link">
+                Login/Signup
+            </Link>
                 
-                <button onClick={() => handleLogout}>Logout</button>
-            </div>
+            <button onClick={() => handleLogout}>Logout</button>
+
         </div>
     );
 }

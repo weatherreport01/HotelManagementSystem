@@ -1,0 +1,19 @@
+.footer{
+    display : flex;
+    justify-content : space-around;
+    margin-bottom: 15px;
+    margin-top: 90px;
+}
+
+.footer-link{
+    border: 2px;
+    border-radius: 20%;
+    border-style: ridge;
+    border-color: #00008b;
+    text-decoration: none;
+    padding: 10px 10px;
+}
+
+.footer-link:hover{
+    border-color: #0404af;
+}
